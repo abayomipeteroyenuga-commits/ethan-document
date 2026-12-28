@@ -31,7 +31,7 @@ async function authenticatedUser(req){
   const header=req.headers.authorization||"";
   const token=header.startsWith("Bearer ")?header.slice(7):"";
   if(!token) throw Object.assign(new Error("Sign in required"),{status:401});
-  const {payload}=await jwtVerify(token,jwks,{algorithms:["EdDSA"]});
+  const {payload}=await jwtVerify(token,jwks);
   const id=payload.sub||payload.user_id||payload.userId;
   if(typeof id!=="string"||!id) throw Object.assign(new Error("Invalid account token"),{status:401});
   return id;
