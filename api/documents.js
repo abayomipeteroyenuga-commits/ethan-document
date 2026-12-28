@@ -26,7 +26,7 @@ const MIME_EXT = new Map([
   ["application/vnd.ms-excel","xls"],["application/vnd.openxmlformats-officedocument.presentationml.presentation","pptx"],
   ["application/vnd.ms-powerpoint","ppt"]
 ]);
-function send(res,status,body){res.status(status).setHeader("Cache-Control","no-store").json(body)}
+function send(res,status,body){res.setHeader("Cache-Control","no-store");return res.status(status).json(body)}
 async function authenticatedUser(req){
   const header=req.headers.authorization||"";
   const token=header.startsWith("Bearer ")?header.slice(7):"";
